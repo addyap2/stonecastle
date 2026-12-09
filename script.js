@@ -116,6 +116,27 @@
       });
     });
     choose(0, false);
+
+    // "Köp Kungablod" buttons and links to #kop-<book> open that book on the shelf first
+    var openBook = function (name) {
+      for (var i = 0; i < shelfTabs.length; i++) {
+        if (shelfTabs[i].getAttribute('data-book') === name) { choose(i, false); return true; }
+      }
+      return false;
+    };
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('[data-open-book]');
+      if (link) openBook(link.getAttribute('data-open-book'));
+    });
+    var fromHash = function () {
+      var m = /^#kop-(.+)$/.exec(location.hash);
+      if (m && openBook(m[1])) {
+        var target = document.getElementById('kop-' + m[1]);
+        if (target) setTimeout(function () { target.scrollIntoView({ block: 'center' }); }, 450);
+      }
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   /* ---------- Poster: full-size viewer ---------- */
@@ -423,7 +444,7 @@
 
   /* ---------- Measuring what works (no cookies) ----------
      Every important click is named here. Nothing is sent anywhere: no analytics service is
-     connected (see docs/LAUNCH.md). Shop links are counted per shop and book;
+     connected (see docs/LAUNCH.md). Shop links are counted per shop, book and format;
      the calendar file, the map, the share button and the e-mail address are counted too. */
   function track(name, props) {
     try {
@@ -444,6 +465,7 @@
       var book = el.closest('[data-book]');
       props.site = el.hostname.replace(/^www\./, '');
       if (book) props.book = book.getAttribute('data-book');
+      if (el.hasAttribute('data-format')) props.format = el.getAttribute('data-format');
       return track(/google\.[a-z.]+\/maps/.test(href) ? 'Map' : 'Shop', props);
     }
   });

@@ -78,7 +78,7 @@ Then copy one of the existing `<picture>` blocks and change the file names.
 
 - **Web address.** Once the site has a domain, put the full address (`https://...`) in front of `images/share.jpg` in the `og:image` line and in front of the image paths in the Google information block. Facebook and Google need full addresses.
 - **Contact email.** Currently `info@stonecastle.se`, taken from the old Stonecastle site. Check it's still in use.
-- **Kungablod.** Add the description and shop links in the `<!-- Book: Kungablod -->` block when they exist.
+- **Shop links** live in the "Köp boken" box under each book (`buy-block`). The first link is the gold button.
 
 ## Previewing
 
