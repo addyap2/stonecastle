@@ -1138,6 +1138,55 @@ q.quote { font-style: italic; color: var(--gold-bright); }
 .post-seal { display: block; width: 56px; }
 .post-seal img { width: 100%; border-radius: 2px; opacity: .9; box-shadow: 0 0 0 1px rgba(201, 164, 92, .3); }
 
+/* Photographs in articles and on story cards, framed like the knife picture */
+.post-photo { overflow: hidden; border: 1px solid rgba(201, 164, 92, .3); border-radius: 2px; }
+.post-photo img { display: block; width: 100%; height: auto; }
+.post-photo-tall { max-width: 480px; margin-inline: auto; }
+.story-visual .post-photo { height: 100%; border: 0; border-radius: 0; }
+.story-visual .post-photo picture, .story-visual .post-photo img { height: 100%; }
+.story-visual .post-photo img { object-fit: cover; }
+
+/* Reading guide: one entry per book, the cover beside its text */
+.guide-vol {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 32px; align-items: start;
+  margin: 2.2em 0; padding: 30px 0 0; border-top: 1px solid rgba(201, 164, 92, .2); scroll-margin-top: 100px;
+}
+.guide-cover { display: block; }
+.guide-cover img { display: block; width: 100%; height: auto; border-radius: 1px 3px 3px 1px; box-shadow: 0 16px 32px rgba(0, 0, 0, .55), 0 0 0 1px rgba(226, 193, 126, .16); }
+.guide-num { margin: 0 0 2px; font-family: var(--heading); font-weight: 700; font-size: 1.15rem; letter-spacing: .2em; color: var(--gold-bright); }
+.guide-text h2 { margin: 0 0 6px; font-family: var(--heading); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.15; color: var(--text); }
+.guide-meta { margin: 0 0 14px; font-family: var(--heading); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); }
+.guide-text > p:not(.guide-num):not(.guide-meta):not(.guide-formats) { font-size: 1.2rem; line-height: 1.7; margin: 0 0 .8em; }
+.guide-formats { margin: 4px 0 6px; font-family: var(--heading); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 560px) {
+  .guide-vol { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; }
+  .guide-text > p:not(.guide-num):not(.guide-meta):not(.guide-formats) { font-size: 1.12rem; }
+}
+.guide-table-wrap { margin: 1.6em 0 .4em; overflow-x: auto; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.guide-table caption {
+  caption-side: top; text-align: left; padding-bottom: 10px;
+  font-family: var(--heading); font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
+}
+.guide-table th, .guide-table td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(201, 164, 92, .16); }
+.guide-table thead th { font-family: var(--heading); font-weight: 500; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); }
+.guide-table tbody th { font-family: var(--heading); font-weight: 500; letter-spacing: .03em; color: var(--text); white-space: nowrap; }
+.guide-table td { color: var(--text-muted); }
+.guide-table-num { display: inline-block; min-width: 2.2em; font-weight: 700; font-size: .78em; letter-spacing: .16em; color: var(--gold-bright); }
+@media (max-width: 560px) {               /* on phones each book becomes its own stacked block */
+  .guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .guide-table, .guide-table caption, .guide-table tbody, .guide-table tr, .guide-table th, .guide-table td { display: block; }
+  .guide-table tr { padding: 14px 0; border-bottom: 1px solid rgba(201, 164, 92, .16); }
+  .guide-table th, .guide-table td { padding: 3px 0; border: 0; }
+  .guide-table tbody th { margin-bottom: 4px; }
+  .guide-table td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
+  .guide-table td::before {
+    content: attr(data-sv); font-family: var(--heading); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--text-muted); padding-top: .35em;
+  }
+  html[data-lang="en"] .guide-table td::before { content: attr(data-en); }
+}
+
 /* The excerpt page and its link on Stridslarm */
 .book-excerpt { margin-top: 1em; }
 .excerpt-more { margin-top: 2em; text-align: center; font-style: italic; color: var(--text-muted); }
