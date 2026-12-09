@@ -117,7 +117,7 @@
     });
     choose(0, false);
 
-    // "Köp Kungablod" buttons and links to #kop-<book> open that book on the shelf first
+    // Links with data-open-book (e.g. "Börja med del 1") open that book on the shelf
     var openBook = function (name) {
       for (var i = 0; i < shelfTabs.length; i++) {
         if (shelfTabs[i].getAttribute('data-book') === name) { choose(i, false); return true; }
@@ -128,12 +128,10 @@
       var link = e.target.closest && e.target.closest('[data-open-book]');
       if (link) openBook(link.getAttribute('data-open-book'));
     });
+    // The stores moved to their own page (/kop/). Older links to /#kop-<book> are sent on to that book there.
     var fromHash = function () {
-      var m = /^#kop-(.+)$/.exec(location.hash);
-      if (m && openBook(m[1])) {
-        var target = document.getElementById('kop-' + m[1]);
-        if (target) setTimeout(function () { target.scrollIntoView({ block: 'center' }); }, 450);
-      }
+      var m = /^#kop-(stridslarm|jagad|kungablod)$/.exec(location.hash);
+      if (m) location.replace('/kop/#' + m[1]);
     };
     window.addEventListener('hashchange', fromHash);
     fromHash();

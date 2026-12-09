@@ -78,7 +78,7 @@ Then copy one of the existing `<picture>` blocks and change the file names.
 
 - **Web address.** Once the site has a domain, put the full address (`https://...`) in front of `images/share.jpg` in the `og:image` line and in front of the image paths in the Google information block. Facebook and Google need full addresses.
 - **Contact email.** Currently `info@stonecastle.se`, taken from the old Stonecastle site. Check it's still in use.
-- **Shop links** live in the "Ta med sagan hem" store section at the end of the books chapter (`store-hall`, one `vol` card per book, id `kop-<book>`). Print stores come first, then audio and e-book. The newest book's card is lit and its first store is the gold button. Each book on the shelf has a "Köp …" button that jumps to its card.
+- **Shop links** live on their own page, `kop/index.html` (address `/kop/`; `/buy` redirects there). One `vol` card per book, with id `stridslarm`, `jagad` or `kungablod`, so `/kop/#kungablod` opens at that book. Print stores come first, then audio and e-book; the newest book's card is lit and its first store is the gold button. The home page keeps a teaser in the books chapter (`store-teaser`) with the covers, the store logos and a button to the page.
 
 ## Previewing
 

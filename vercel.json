@@ -93,18 +93,8 @@
   },
   "redirects": [
     {
-      "source": "/kop",
-      "destination": "/#kop",
-      "permanent": false
-    },
-    {
-      "source": "/kop/",
-      "destination": "/#kop",
-      "permanent": false
-    },
-    {
       "source": "/buy",
-      "destination": "/#kop",
+      "destination": "/kop/",
       "permanent": false
     }
   ]
