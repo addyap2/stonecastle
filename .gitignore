@@ -5,3 +5,8 @@ __pycache__/
 *.docx
 .vercel
 .env*
+
+# Draft blog posts waiting for Jan's text. Kept locally, never deployed.
+blogg/bokreleasen-pa-twang/
+blogg/rosten-bakom-jagad/
+blogg/platserna-i-sagan/
