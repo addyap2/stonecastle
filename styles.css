@@ -612,7 +612,7 @@ html.menu-open { overflow: hidden; }
 .vol-meta {
   margin: 0; font-family: var(--heading); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted);
 }
-.vol-meta .badge { margin-left: 10px; font-size: .66rem; }
+.vol-meta .badge { margin-left: 10px; font-size: .72rem; }
 
 /* "Listen to a sample": opens the book's free sample on Storytel */
 .book-sample { display: flex; justify-content: center; margin: 18px 0 0; }
@@ -639,7 +639,7 @@ html.menu-open { overflow: hidden; }
 .vol-stores { flex: 1; display: flex; flex-direction: column; margin-top: 28px; }
 .store-group {
   display: flex; align-items: center; gap: 12px; margin: 0 0 4px;
-  font-family: var(--heading); font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
+  font-family: var(--heading); font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
 }
 .store-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, var(--line), transparent); }
 .stores + .store-group { margin-top: 20px; }
@@ -954,7 +954,7 @@ button.text-link { background: none; border: 0; cursor: pointer; }
 .signing-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
 .signing-grid .signing-wide { grid-column: 1 / -1; }                                /* the trilogy, across both columns */
 .signing-grid .signing-wide img { aspect-ratio: auto; }
-@media (max-width: 620px) { .signing-grid { grid-template-columns: 1fr; gap: 22px; } }
+@media (max-width: 620px) { .signing-grid { gap: 12px; } }                          /* the two portraits stay side by side on phones */
 
 /* --- Full-size viewer --- */
 .poster-dialog {
@@ -988,7 +988,8 @@ html.poster-viewing { overflow: hidden; }
   .event { grid-template-columns: 1fr; gap: 64px; margin-top: 40px; }
   .invite { max-width: 340px; justify-self: start; }
   .invite-card { padding: 44px 24px 40px; }
-  .invite-cover { position: relative; right: auto; bottom: auto; width: 76px; margin: 24px 14px 0 auto; transform: rotate(6deg); }
+  .invite { margin-bottom: 60px; }
+  .invite-cover { right: -4px; bottom: -62px; width: 62px; }     /* tucked over the card's corner, not on a line of its own */
 }
 
 /* ===== About: the portrait dissolves into the night ===== */
@@ -1053,6 +1054,13 @@ html.poster-viewing { overflow: hidden; }
 .menu-more { margin-top: 18px; }
 .menu-more a { font-size: clamp(1.35rem, 6vw, 1.7rem); }
 .menu-list a[aria-current="page"] { color: var(--gold-bright); }
+@media (max-width: 900px) and (max-height: 760px) {   /* short phones: the whole menu, button and language switch fit without scrolling */
+  .menu-inner { padding-top: 10px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .menu-list a { padding: 11px 0; font-size: clamp(1.5rem, 6.6vw, 1.95rem); }
+  .menu-more { margin-top: 6px; }
+  .menu-more a { padding: 9px 0; font-size: 1.2rem; }
+  .menu-foot { margin-top: 18px; }
+}
 .footer-links { order: 3; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .footer-links a { color: var(--text-muted); text-decoration: none; font-size: .95rem; display: inline-flex; align-items: center; min-height: 44px; }
 .footer-links a:hover { color: var(--gold-bright); }
@@ -1228,6 +1236,8 @@ q.quote { font-style: italic; color: var(--gold-bright); }
 .post-covers-two picture:nth-child(2) { transform: rotate(2deg); }
 .plate-places { font-size: clamp(1.1rem, 3.6vw, 2rem); letter-spacing: .16em; text-align: center; }
 .story-visual .plate-places { font-size: 1.05rem; }
+
+.nowrap { white-space: nowrap; }
 
 /* The excerpt page and its link on Stridslarm */
 .book-excerpt { margin-top: 1em; }
