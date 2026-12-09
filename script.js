@@ -440,6 +440,15 @@
     headingResize = setTimeout(splitChapterLines, 120);
   });
 
+  /* Links that open a new tab say so to screen-reader users (the arrow or icon tells sighted visitors). */
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+    if (a.querySelector('.new-tab-note')) return;
+    var note = document.createElement('span');
+    note.className = 'visually-hidden new-tab-note';
+    note.innerHTML = ' <span lang="sv">(öppnas i ny flik)</span><span lang="en" data-nosnippet>(opens in a new tab)</span>';
+    a.appendChild(note);
+  });
+
   /* ---------- Measuring what works (no cookies) ----------
      Every important click is named here. Nothing is sent anywhere: no analytics service is
      connected (see docs/LAUNCH.md). Shop links are counted per shop, book and format;
