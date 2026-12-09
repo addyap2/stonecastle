@@ -456,13 +456,13 @@
     var href = el.getAttribute('href') || '';
     var area = el.closest('section, header, footer, .action-bar');
     var props = { lang: root.getAttribute('data-lang'), area: area ? (area.id || area.className.split(' ')[0]) : '' };
+    var bookEl = el.closest('[data-book]');
+    if (bookEl && bookEl.getAttribute('data-book')) props.book = bookEl.getAttribute('data-book');
     if (el.hasAttribute('data-track')) return track(el.getAttribute('data-track'), props);
     if (/\.ics$/.test(href)) return track('Calendar', props);
     if (href.indexOf('mailto:') === 0) return track('Email', props);
     if (/^https?:/.test(href) && el.hostname !== location.hostname) {
-      var book = el.closest('[data-book]');
       props.site = el.hostname.replace(/^www\./, '');
-      if (book) props.book = book.getAttribute('data-book');
       if (el.hasAttribute('data-format')) props.format = el.getAttribute('data-format');
       return track(/google\.[a-z.]+\/maps/.test(href) ? 'Map' : 'Shop', props);
     }

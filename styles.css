@@ -613,6 +613,29 @@ html.menu-open { overflow: hidden; }
   margin: 0; font-family: var(--heading); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted);
 }
 .vol-meta .badge { margin-left: 10px; font-size: .66rem; }
+
+/* "Listen to a sample": opens the book's free sample on Storytel */
+.book-sample { display: flex; justify-content: center; margin: 18px 0 0; }
+.vol-sample { margin: 14px 0 0; }
+.sample-link {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--text); text-decoration: none;
+}
+.sample-play {
+  position: relative; flex: none; width: 34px; height: 34px; border: 1px solid var(--gold); border-radius: 50%;
+  transition: background-color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui);
+}
+.sample-play::after {                            /* the play triangle */
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 12px; margin: -6px 0 0 -3px;
+  background: var(--gold-bright); clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: background-color var(--dur-ui) var(--ease-ui);
+}
+.sample-text { font-family: var(--heading); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+.sample-where { color: var(--text-muted); }
+@media (hover: hover) {
+  .sample-link:hover .sample-play { background: var(--gold); border-color: var(--gold); }
+  .sample-link:hover .sample-play::after { background: var(--ink, #110C59); }
+}
+.sample-link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; border-radius: 2px; }
 .vol-stores { flex: 1; display: flex; flex-direction: column; margin-top: 28px; }
 .store-group {
   display: flex; align-items: center; gap: 12px; margin: 0 0 4px;
