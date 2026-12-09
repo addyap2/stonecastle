@@ -126,7 +126,7 @@ section[tabindex="-1"]:focus { outline: none; }
   }
 }
 .brand:hover .brand-name { filter: drop-shadow(0 0 14px rgba(255, 210, 120, .5)); }
-.nav { display: flex; gap: 32px; margin-left: auto; }
+.nav { display: flex; gap: 26px; margin-left: auto; }   /* 26px keeps all seven links on one row at full width */
 .nav a {
   color: var(--text-muted); text-decoration: none; font-size: 1.22rem;
   display: inline-flex; align-items: center; min-height: 48px;
@@ -556,61 +556,122 @@ html.menu-open { overflow: hidden; }
   color: var(--gold); margin-bottom: .9em;
 }
 .book-note { color: var(--text-muted); font-style: italic; }
-/* --- Where to buy: a framed block under each book. The first shop is the gold button. --- */
-.buy-block {
-  position: relative; margin-top: 32px; padding: 26px 22px 22px;
-  border: 1px solid var(--line); border-radius: 4px;
-  background: linear-gradient(180deg, rgba(201, 164, 92, .08), rgba(201, 164, 92, .02));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(226, 193, 126, .12);
-  scroll-margin: 120px;
+/* --- In each shelf panel: one gold button down to that book in the store section --- */
+.book-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: 30px; }
+.book-formats { font-family: var(--heading); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ===== Where to buy: "Ta med sagan hem" =====
+   Three volumes side by side, joined by a thin gold line like beads on a cord. Each is a framed plaque:
+   numeral, cover in its own pool of light, title, then the stores as a quiet ledger (print first, then
+   audio and e-book). The newest book is lit, and its first store is the one gold button. */
+.store-hall { margin-top: 112px; scroll-margin-top: 90px; }
+.store-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.store-title { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+.store-intro { margin: 18px auto 64px; text-align: center; font-size: 1.2rem; }
+.vols {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; align-items: stretch;
+  list-style: none; margin: 0; padding: 0;
 }
-.buy-label {
-  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
-  margin: 0; padding: 0 14px; background: var(--bg); white-space: nowrap;
-  font-family: var(--heading); font-size: .8rem !important; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-bright);
+.vols::before {                                  /* the cord that joins the three books, at cover height */
+  content: ""; position: absolute; left: -24px; right: -24px; top: 142px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--line) 10%, var(--line) 90%, transparent);
 }
-/* The book's cover sits beside the store buttons, so it is clear which book they sell */
-.buy-row { display: flex; align-items: center; gap: 22px; }
-.buy-cover {
-  flex: none; display: block; width: 76px; height: auto; border-radius: 2px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(226, 193, 126, .18);
+.vol {
+  position: relative; display: flex; flex-direction: column; padding: 34px 26px 22px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+  outline: 1px solid rgba(201, 164, 92, .12); outline-offset: -7px;   /* the inner rule of the frame */
+  box-shadow: 0 26px 54px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(226, 193, 126, .1);
+  scroll-margin: 100px;
 }
-.buy { flex: 1; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.buy a {
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 52px; min-width: 128px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 3px;
-  text-decoration: none; color: var(--text); line-height: 1.15;
-  transition: border-color var(--dur-quick) var(--ease-ui), background-color var(--dur-quick) var(--ease-ui), transform var(--dur-instant) var(--ease-ui);
+.vol::before {                                   /* the diamond that crowns each plaque, as on the chapter rules */
+  content: ""; position: absolute; top: -4px; left: calc(50% - 4px); width: 7px; height: 7px;
+  background: var(--gold); transform: rotate(45deg);
 }
-.buy-store { display: flex; align-items: center; justify-content: center; height: 30px; font-family: var(--heading); font-size: 1rem; letter-spacing: .04em; }
-/* Store logos in one colour so they sit in the theme: cream on the dark buttons, ink on the gold one.
-   The alt text keeps the store's name for screen readers and if an image fails to load. */
-.buy-logo { display: block; width: auto; height: 20px; filter: brightness(0) invert(.93) sepia(.15); opacity: .92; transition: opacity var(--dur-quick) var(--ease-ui); }
-.buy a:hover .buy-logo { opacity: 1; }
-.buy a.buy-primary .buy-logo { filter: brightness(0); opacity: .9; }
-/* Bokon's picture has empty space above and below, so it draws taller; Akademibokhandeln's long thin wordmark draws shorter */
-.buy-logo-bokon { height: 28px; }
-.buy-logo-akademibokhandeln { height: 11px; max-width: 100%; object-fit: contain; }
-.buy-format { font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
-.buy a:hover { border-color: var(--gold); background: rgba(201, 164, 92, 0.12); }
-.buy a:active { transform: scale(.98); }
-.buy a.buy-primary { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: 0 8px 22px rgba(201, 164, 92, .25); }
-.buy a.buy-primary .buy-format { color: rgba(15, 13, 11, .7); }
-.buy a.buy-primary:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
-@media (max-width: 640px) {
-  .buy-block { padding: 24px 14px 14px; }
-  /* Cover beside the gold button on the first row, the other stores two by two below.
-     The last column is half the width less half the gap, so the two lower columns come out equal. */
-  .buy-row { display: grid; grid-template-columns: 60px 1fr calc(50% - 5px); gap: 10px; align-items: stretch; }
-  .buy { display: contents; }
-  .buy-cover { grid-column: 1; grid-row: 1; width: 60px; align-self: center; }
-  .buy li:first-child { grid-column: 2 / 4; grid-row: 1; }
-  .buy li:not(:first-child):nth-child(even) { grid-column: 1 / 3; }
-  .buy li:not(:first-child):nth-child(odd) { grid-column: 3; }
-  .buy li { display: flex; }
-  .buy a { width: 100%; min-width: 0; padding-inline: 8px; }
-  /* Narrower spacing so "Ljudbok & e-bok" fits on one line instead of breaking at the hyphen */
-  .buy-format { letter-spacing: .04em; white-space: nowrap; }
+.vol-featured {
+  border-color: rgba(226, 193, 126, .7);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, .38), 0 0 70px rgba(201, 164, 92, .16), inset 0 1px 0 rgba(226, 193, 126, .2);
+}
+.vol-featured::before { background: var(--gold-bright); box-shadow: 0 0 12px rgba(226, 193, 126, .7); }
+.vol-head { display: grid; justify-items: center; text-align: center; }
+.vol-num {
+  margin: 0 0 16px; font-family: var(--heading); font-weight: 700; font-size: .82rem; letter-spacing: .32em;
+  color: var(--gold-bright); padding-left: .32em;   /* balance the trailing letter-space */
+}
+.vol-cover { position: relative; isolation: isolate; display: block; margin-bottom: 22px; }
+.vol-cover::before {                             /* each cover stands in its own pool of firelight */
+  content: ""; position: absolute; inset: -34px -54px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(226, 193, 126, .16), transparent);
+}
+.vol-featured .vol-cover::before { background: radial-gradient(closest-side, rgba(226, 193, 126, .28), transparent); }
+.vol-cover img {
+  display: block; width: 124px; height: auto; border-radius: 1px 3px 3px 1px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(226, 193, 126, .16), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+@media (hover: hover) { .vol:hover .vol-cover img { transform: translateY(-4px); } }
+.vol-title { margin: 0 0 8px; font-family: var(--heading); font-weight: 500; font-size: 1.65rem; letter-spacing: .05em; color: var(--text); }
+.vol-meta {
+  margin: 0; font-family: var(--heading); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted);
+}
+.vol-meta .badge { margin-left: 10px; font-size: .66rem; }
+.vol-stores { flex: 1; display: flex; flex-direction: column; margin-top: 28px; }
+.store-group {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 4px;
+  font-family: var(--heading); font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
+}
+.store-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, var(--line), transparent); }
+.stores + .store-group { margin-top: 20px; }
+.stores { list-style: none; margin: 0; padding: 0; }
+.stores li + li { border-top: 1px solid rgba(201, 164, 92, .13); }
+.store {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 -10px; padding: 8px 10px; border-radius: 3px;
+  color: var(--text); text-decoration: none;
+  transition: background-color var(--dur-quick) var(--ease-ui), color var(--dur-quick) var(--ease-ui);
+}
+.store:hover { background: rgba(201, 164, 92, .1); }
+.store:active { background: rgba(201, 164, 92, .16); }
+/* Logos in one colour so they sit in the night: cream on the dark rows, ink on the gold one.
+   The alt text keeps each store's name for screen readers. */
+.store-logo { display: block; flex: none; width: auto; height: 18px; max-width: 46%; object-fit: contain; object-position: left center;
+  filter: brightness(0) invert(.93) sepia(.15); opacity: .86; transition: opacity var(--dur-quick) var(--ease-ui); }
+.store:hover .store-logo { opacity: 1; }
+.store-logo-bokon { height: 26px; }                     /* the picture has empty space above and below */
+.store-logo-akademibokhandeln { height: 10px; }         /* a long, thin wordmark */
+.store-format {
+  display: flex; align-items: center; gap: 7px; margin-left: auto; white-space: nowrap;
+  font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted);
+}
+.store-icon { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.store-arrow { flex: none; color: var(--gold); transition: transform var(--dur-quick) var(--ease-ui); }
+.store:hover .store-arrow { transform: translateX(3px); }
+.store-primary { margin-block: 6px; background: var(--gold); color: var(--ink); box-shadow: 0 8px 22px rgba(201, 164, 92, .25); }
+.store-primary:hover { background: var(--gold-bright); }
+.store-primary .store-logo { filter: brightness(0); opacity: .9; }
+.store-primary .store-format, .store-primary .store-arrow { color: rgba(15, 13, 11, .72); }
+.stores li:has(.store-primary) + li { border-top-color: transparent; }
+.store-note { margin: 40px auto 0; text-align: center; font-style: italic; color: var(--text-muted); font-size: 1.05rem; }
+
+/* Tablets: one volume per row, cover on the left and the stores beside it */
+@media (max-width: 980px) {
+  .vols { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; gap: 26px; }
+  .vols::before { display: none; }
+  .vol { display: grid; grid-template-columns: 170px 1fr; column-gap: 32px; align-items: start; padding: 30px 28px 20px; }
+  .vol-stores { margin-top: 0; }
+}
+/* Phones: a compact head (cover beside title) with the stores full width below */
+@media (max-width: 560px) {
+  .store-hall { margin-top: 84px; }
+  .store-intro { margin-bottom: 44px; font-size: 1.1rem; }
+  .vol { display: flex; align-items: stretch; padding: 24px 18px 14px; }
+  .vol-head { grid-template-columns: 76px 1fr; column-gap: 18px; align-items: center; justify-items: start; text-align: left; }
+  .vol-head > :not(.vol-cover) { grid-column: 2; }
+  .vol-cover { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+  .vol-cover::before { inset: -20px -26px; }
+  .vol-cover img { width: 76px; }
+  .vol-num { margin-bottom: 6px; padding-left: 0; }
+  .vol-title { font-size: 1.45rem; margin-bottom: 4px; }
+  .vol-stores { margin-top: 22px; }
+  .store-format { font-size: .74rem; letter-spacing: .05em; }
 }
 @media (max-width: 640px) {
   .book { grid-template-columns: 1fr; gap: 22px; }
@@ -893,6 +954,13 @@ html.poster-viewing { overflow: hidden; }
 .nav a[aria-current="page"] { color: var(--gold-bright); }
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
 @media (max-width: 1279px) and (min-width: 901px) { .nav { gap: 22px; } .nav a { font-size: 1.1rem; } }
+/* Small laptops: tighter spacing so the name, all seven links and the language switch share one row */
+@media (max-width: 1099px) and (min-width: 901px) {
+  .header-inner { gap: 20px; }
+  .nav { gap: 16px; }
+  .nav a { font-size: 1rem; }
+  .brand { font-size: 1.5rem; gap: 12px; }
+}
 .menu-more { margin-top: 18px; }
 .menu-more a { font-size: clamp(1.35rem, 6vw, 1.7rem); }
 .menu-list a[aria-current="page"] { color: var(--gold-bright); }

@@ -90,5 +90,22 @@
       "memory": 1024,
       "maxDuration": 10
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/kop",
+      "destination": "/#kop",
+      "permanent": false
+    },
+    {
+      "source": "/kop/",
+      "destination": "/#kop",
+      "permanent": false
+    },
+    {
+      "source": "/buy",
+      "destination": "/#kop",
+      "permanent": false
+    }
+  ]
 }

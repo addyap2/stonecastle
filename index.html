@@ -174,6 +174,7 @@
     </a>
     <nav class="nav" aria-label="Meny" data-label-en="Menu">
       <a href="#bocker"><span lang="sv">Böcker</span><span lang="en" data-nosnippet>Books</span></a>
+      <a href="#kop"><span lang="sv">Köp</span><span lang="en" data-nosnippet>Buy</span></a>
       <a href="#evenemang"><span lang="sv">Evenemang</span><span lang="en" data-nosnippet>Events</span></a>
       <a href="#om"><span lang="sv">Om Jan</span><span lang="en" data-nosnippet>About</span></a>
       <a href="/blogg/"><span lang="sv">Blogg</span><span lang="en" data-nosnippet>Blog</span></a>
@@ -203,10 +204,11 @@
       <li style="--i:3"><a href="#kontakt"><span class="menu-num">IV</span><span lang="sv">Kontakt</span><span lang="en" data-nosnippet>Contact</span></a></li>
     </ol>
     <ul class="menu-list menu-more">
-      <li style="--i:4"><a href="/blogg/"><span class="menu-num" aria-hidden="true">·</span><span lang="sv">Blogg</span><span lang="en" data-nosnippet>Blog</span></a></li>
-      <li style="--i:5"><a href="/fragor/"><span class="menu-num" aria-hidden="true">·</span><span lang="sv">Vanliga frågor</span><span lang="en" data-nosnippet>FAQ</span></a></li>
+      <li style="--i:4"><a href="#kop"><span class="menu-num" aria-hidden="true">·</span><span lang="sv">Köp böckerna</span><span lang="en" data-nosnippet>Buy the books</span></a></li>
+      <li style="--i:5"><a href="/blogg/"><span class="menu-num" aria-hidden="true">·</span><span lang="sv">Blogg</span><span lang="en" data-nosnippet>Blog</span></a></li>
+      <li style="--i:6"><a href="/fragor/"><span class="menu-num" aria-hidden="true">·</span><span lang="sv">Vanliga frågor</span><span lang="en" data-nosnippet>FAQ</span></a></li>
     </ul>
-    <div class="menu-foot" style="--i:6">
+    <div class="menu-foot" style="--i:7">
       <a class="btn btn-gold" href="#evenemang" data-show="upcoming today" data-track="Menu: signing"><span lang="sv">Kom på bokreleasen</span><span lang="en" data-nosnippet>Come to the launch</span></a>
       <a class="btn btn-gold" href="#kop-kungablod" data-open-book="kungablod" data-show="past" data-track="Menu: buy Kungablod"><span lang="sv">Köp Kungablod</span><span lang="en" data-nosnippet>Buy Kungablod</span></a>
       <div class="lang-switch" role="group" aria-label="Språk / Language">
@@ -376,20 +378,7 @@
               </p>
               <!-- EXCERPT-LINK --><!-- /EXCERPT-LINK -->
               <p class="book-excerpt" data-reveal><a class="text-link" href="https://www.storytel.com/se/books/stridslarm-1132654" target="_blank" rel="noopener" data-track="Storytel sample"><span lang="sv">Provlyssna gratis på Storytel</span><span lang="en" data-nosnippet>Listen to a free sample on Storytel</span> <span class="text-link-arrow" aria-hidden="true">→</span></a></p>
-              <div class="buy-block" id="kop-stridslarm" data-reveal>
-                <p class="buy-label"><span lang="sv">Köp boken</span><span lang="en" data-nosnippet>Buy the book</span></p>
-                <!-- The book being sold, beside the store logos. The first link is the main gold button. -->
-                <div class="buy-row">
-                <img class="buy-cover" src="images/stridslarm-200.webp" alt="" width="200" height="305" loading="lazy" decoding="async">
-                <ul class="buy">
-                  <li><a class="buy-primary" href="https://www.adlibris.com/sv/bok/stridslarm-9789163748806" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.bokus.com/bok/9789163748806/stridslarm/" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.akademibokhandeln.se/bok/stridslarm/9789163748806" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.storytel.com/se/books/stridslarm-1132654" target="_blank" rel="noopener" data-format="audiobook"><span class="buy-store"><img class="buy-logo buy-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Ljudbok</span><span lang="en" data-nosnippet>Audiobook</span></span></a></li>
-                  <li><a href="https://nextory.com/se/book/stridslarm-2384382" target="_blank" rel="noopener" data-format="audiobook"><span class="buy-store"><img class="buy-logo buy-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></span></a></li>
-                </ul>
-                </div>
-              </div>
+              <p class="book-buy" data-reveal><a class="btn btn-gold" href="#kop-stridslarm" data-track="Shelf: buy Stridslarm"><span lang="sv">Köp Stridslarm</span><span lang="en" data-nosnippet>Buy Stridslarm</span></a><span class="book-formats"><span lang="sv">Bok · Ljudbok · E-bok</span><span lang="en" data-nosnippet>Print · Audio · E-book</span></span></p>
             </div>
           </div>
           <div class="shelf-panel book" role="tabpanel" id="panel-jagad" aria-labelledby="tab-jagad" data-book="jagad">
@@ -400,21 +389,7 @@
                 <span lang="sv">En gammal lögn hinner ikapp Erik. Dömd på tinget och jagad av Kåre, som kräver blodig hämnd, måste han ta sig fram bland kungar, drottningar, rövare och jägare för att rentvå sitt namn. Och hemma i Birka väntar Gyrid – eller har hon glömt honom? Andra delen i trilogin om Erik, som avslutas i <em>Kungablod</em>.</span>
                 <span lang="en" data-nosnippet>An old lie catches up with Erik. Condemned at the Thing and hunted by Kåre, who wants blood for blood, he must survive kings, queens, robbers and hunters to clear his name. And back in Birka there is Gyrid – unless she has forgotten him. The second part of the trilogy about Erik, which concludes in <em>Kungablod</em>.</span>
               </p>
-              <div class="buy-block" id="kop-jagad" data-reveal>
-                <p class="buy-label"><span lang="sv">Köp boken</span><span lang="en" data-nosnippet>Buy the book</span></p>
-                <!-- The book being sold, beside the store logos. The first link is the main gold button. -->
-                <div class="buy-row">
-                <img class="buy-cover" src="images/jagad-200.webp" alt="" width="200" height="305" loading="lazy" decoding="async">
-                <ul class="buy">
-                  <li><a class="buy-primary" href="https://www.adlibris.com/sv/bok/jagad-9789152717677" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.bokus.com/bok/9789152717677/jagad/" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.akademibokhandeln.se/bok/jagad/9789152717677" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.storytel.com/se/books/jagad-2059091" target="_blank" rel="noopener" data-format="audiobook"><span class="buy-store"><img class="buy-logo buy-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Ljudbok</span><span lang="en" data-nosnippet>Audiobook</span></span></a></li>
-                  <li><a href="https://bokon.se/ebok/jagad_jan-stenborg-2/" target="_blank" rel="noopener" data-format="ebook"><span class="buy-store"><img class="buy-logo buy-logo-bokon" src="images/stores/bokon.png" alt="Bokon" width="66" height="28" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span></a></li>
-                  <li><a href="https://nextory.com/se/book/jagad-2590981" target="_blank" rel="noopener" data-format="audiobook"><span class="buy-store"><img class="buy-logo buy-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></span></a></li>
-                </ul>
-                </div>
-              </div>
+              <p class="book-buy" data-reveal><a class="btn btn-gold" href="#kop-jagad" data-track="Shelf: buy Jagad"><span lang="sv">Köp Jagad</span><span lang="en" data-nosnippet>Buy Jagad</span></a><span class="book-formats"><span lang="sv">Bok · Ljudbok · E-bok</span><span lang="en" data-nosnippet>Print · Audio · E-book</span></span></p>
             </div>
           </div>
           <div class="shelf-panel book" role="tabpanel" id="panel-kungablod" aria-labelledby="tab-kungablod" data-book="kungablod">
@@ -425,20 +400,7 @@
                 <span lang="sv">Efter fem år som fredlös är Erik på väg hem – men vägen till Birka är full av faror och ränker. En kung planerar sin hämnd, och ett stort slag närmar sig. Den tredje och avslutande delen i trilogin om Erik.</span>
                 <span lang="en" data-nosnippet>After five years as an outlaw, Erik is heading home – but the road to Birka is full of danger and intrigue. A king is plotting his revenge, and a great battle is coming. The third and final part of the trilogy about Erik.</span>
               </p>
-              <div class="buy-block" id="kop-kungablod" data-reveal>
-                <p class="buy-label"><span lang="sv">Köp boken</span><span lang="en" data-nosnippet>Buy the book</span></p>
-                <!-- The book being sold, beside the store logos. The first link is the main gold button. -->
-                <div class="buy-row">
-                <img class="buy-cover" src="images/kungablod-200.webp" alt="" width="200" height="299" loading="lazy" decoding="async">
-                <ul class="buy">
-                  <li><a class="buy-primary" href="https://www.adlibris.com/sv/bok/kungablod-9789190223475" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.bokus.com/bok/9789190223475/kungablod/" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.akademibokhandeln.se/bok/kungablod/9789190223475" target="_blank" rel="noopener" data-format="print"><span class="buy-store"><img class="buy-logo buy-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span></a></li>
-                  <li><a href="https://www.storytel.com/se/books/kungablod-15766032" target="_blank" rel="noopener" data-format="ebook"><span class="buy-store"><img class="buy-logo buy-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span></a></li>
-                  <li><a href="https://nextory.com/se/book/kungablod-7635320" target="_blank" rel="noopener" data-format="ebook"><span class="buy-store"><img class="buy-logo buy-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"></span><span class="buy-format"><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span></a></li>
-                </ul>
-                </div>
-              </div>
+              <p class="book-buy" data-reveal><a class="btn btn-gold" href="#kop-kungablod" data-track="Shelf: buy Kungablod"><span lang="sv">Köp Kungablod</span><span lang="en" data-nosnippet>Buy Kungablod</span></a><span class="book-formats"><span lang="sv">Bok · E-bok</span><span lang="en" data-nosnippet>Print · E-book</span></span></p>
               <p class="book-note" data-show="upcoming today" data-reveal>
                 <span lang="sv">Träffa Jan och få ditt exemplar signerat den 21 november på Twang i Stockholm.</span>
                 <span lang="en" data-nosnippet>Meet Jan and get your copy signed on 21 November at Twang in Stockholm.</span>
@@ -446,6 +408,102 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ===== Where to buy: all three books in one place. Each link goes straight to the book at that store.
+           The newest book's card is lit and its first store is the gold button. Logos live in images/stores/. ===== -->
+      <div class="store-hall" id="kop" aria-labelledby="kop-title">
+        <svg class="store-sprite" aria-hidden="true" focusable="false">
+          <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.1 5.1 3 6.5 3H19v15H6.5C5.1 18 4 19.1 4 20.5z"/><path d="M4 20.5C4 21.9 5.1 23 6.5 23H19v-5"/></symbol>
+          <symbol id="i-reader" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2"/><path d="M9 7h6M9 10.5h6M9 14h4"/></symbol>
+          <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 16v-3.5a8 8 0 0 1 16 0V16"/><rect x="3" y="14" width="4.5" height="7" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.5"/></symbol>
+        </svg>
+        <header class="chapter chapter-center" data-reveal="title">
+          <p class="chapter-mark"><span class="chapter-rule" aria-hidden="true"></span><span lang="sv">Köp böckerna</span><span lang="en" data-nosnippet>Buy the books</span></p>
+          <h3 class="chapter-title store-title" id="kop-title"><span lang="sv">Ta med sagan hem</span><span lang="en" data-nosnippet>Take the saga home</span></h3>
+        </header>
+        <p class="section-intro store-intro" data-reveal>
+          <span lang="sv">Som tryckt bok, e-bok eller ljudbok. Varje länk går direkt till rätt bok i butiken.</span><span lang="en" data-nosnippet>In print, as an e-book or as an audiobook. Every link goes straight to the right book in the store.</span>
+        </p>
+        <ol class="vols">
+              <li class="vol" id="kop-stridslarm" data-book="stridslarm" data-reveal>
+                <div class="vol-head">
+                  <p class="vol-num" aria-hidden="true">I</p>
+                  <picture class="vol-cover">
+                    <source type="image/avif" srcset="images/stridslarm-360.avif 360w, images/stridslarm-533.avif 533w" sizes="(max-width: 560px) 76px, 124px">
+                    <source type="image/webp" srcset="images/stridslarm-200.webp 200w, images/stridslarm-360.webp 360w" sizes="(max-width: 560px) 76px, 124px">
+                    <img src="images/stridslarm-200.webp" width="200" height="305" loading="lazy" decoding="async" alt="">
+                  </picture>
+                  <h4 class="vol-title">Stridslarm</h4>
+                  <p class="vol-meta"><span lang="sv">Del 1</span><span lang="en" data-nosnippet>Book 1</span> · 2017<span class="badge"><span lang="sv">Börja här</span><span lang="en" data-nosnippet>Start here</span></span></p>
+                </div>
+                <div class="vol-stores">
+                  <p class="store-group"><span lang="sv">Tryckt bok</span><span lang="en" data-nosnippet>In print</span></p>
+                  <ul class="stores">
+                  <li><a class="store" href="https://www.adlibris.com/sv/bok/stridslarm-9789163748806" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.bokus.com/bok/9789163748806/stridslarm/" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.akademibokhandeln.se/bok/stridslarm/9789163748806" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                  <p class="store-group"><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></p>
+                  <ul class="stores">
+                  <li><a class="store" href="https://www.storytel.com/se/books/stridslarm-1132654" target="_blank" rel="noopener" data-format="audiobook"><img class="store-logo store-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-listen"></use></svg><span lang="sv">Ljudbok</span><span lang="en" data-nosnippet>Audiobook</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://nextory.com/se/book/stridslarm-2384382" target="_blank" rel="noopener" data-format="audiobook"><img class="store-logo store-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-listen"></use></svg><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="vol" id="kop-jagad" data-book="jagad" data-reveal>
+                <div class="vol-head">
+                  <p class="vol-num" aria-hidden="true">II</p>
+                  <picture class="vol-cover">
+                    <source type="image/avif" srcset="images/jagad-240.avif 240w, images/jagad-362.avif 362w" sizes="(max-width: 560px) 76px, 124px">
+                    <source type="image/webp" srcset="images/jagad-200.webp 200w, images/jagad-240.webp 240w, images/jagad-362.webp 362w" sizes="(max-width: 560px) 76px, 124px">
+                    <img src="images/jagad-200.webp" width="200" height="305" loading="lazy" decoding="async" alt="">
+                  </picture>
+                  <h4 class="vol-title">Jagad</h4>
+                  <p class="vol-meta"><span lang="sv">Del 2</span><span lang="en" data-nosnippet>Book 2</span> · 2021</p>
+                </div>
+                <div class="vol-stores">
+                  <p class="store-group"><span lang="sv">Tryckt bok</span><span lang="en" data-nosnippet>In print</span></p>
+                  <ul class="stores">
+                  <li><a class="store" href="https://www.adlibris.com/sv/bok/jagad-9789152717677" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.bokus.com/bok/9789152717677/jagad/" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.akademibokhandeln.se/bok/jagad/9789152717677" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Häftad</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                  <p class="store-group"><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></p>
+                  <ul class="stores">
+                  <li><a class="store" href="https://www.storytel.com/se/books/jagad-2059091" target="_blank" rel="noopener" data-format="audiobook"><img class="store-logo store-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-listen"></use></svg><span lang="sv">Ljudbok</span><span lang="en" data-nosnippet>Audiobook</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://bokon.se/ebok/jagad_jan-stenborg-2/" target="_blank" rel="noopener" data-format="ebook"><img class="store-logo store-logo-bokon" src="images/stores/bokon.png" alt="Bokon" width="66" height="28" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-reader"></use></svg><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://nextory.com/se/book/jagad-2590981" target="_blank" rel="noopener" data-format="audiobook"><img class="store-logo store-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-listen"></use></svg><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="vol vol-featured" id="kop-kungablod" data-book="kungablod" data-reveal>
+                <div class="vol-head">
+                  <p class="vol-num" aria-hidden="true">III</p>
+                  <picture class="vol-cover">
+                    <source type="image/avif" srcset="images/kungablod-320.avif 320w, images/kungablod-480.avif 480w" sizes="(max-width: 560px) 76px, 124px">
+                    <source type="image/webp" srcset="images/kungablod-200.webp 200w, images/kungablod-320.webp 320w, images/kungablod-480.webp 480w" sizes="(max-width: 560px) 76px, 124px">
+                    <img src="images/kungablod-200.webp" width="200" height="299" loading="lazy" decoding="async" alt="">
+                  </picture>
+                  <h4 class="vol-title">Kungablod</h4>
+                  <p class="vol-meta"><span lang="sv">Del 3</span><span lang="en" data-nosnippet>Book 3</span> · 2026<span class="badge"><span lang="sv">Ny</span><span lang="en" data-nosnippet>New</span></span></p>
+                </div>
+                <div class="vol-stores">
+                  <p class="store-group"><span lang="sv">Tryckt bok</span><span lang="en" data-nosnippet>In print</span></p>
+                  <ul class="stores">
+                  <li><a class="store store-primary" href="https://www.adlibris.com/sv/bok/kungablod-9789190223475" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-adlibris" src="images/stores/adlibris.svg" alt="Adlibris" width="82" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.bokus.com/bok/9789190223475/kungablod/" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-bokus" src="images/stores/bokus.svg" alt="Bokus" width="75" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://www.akademibokhandeln.se/bok/kungablod/9789190223475" target="_blank" rel="noopener" data-format="print"><img class="store-logo store-logo-akademibokhandeln" src="images/stores/akademibokhandeln.svg" alt="Akademibokhandeln" width="163" height="11" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span lang="sv">Storpocket</span><span lang="en" data-nosnippet>Paperback</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                  <p class="store-group"><span lang="sv">Ljudbok &amp; e-bok</span><span lang="en" data-nosnippet>Audio &amp; e-book</span></p>
+                  <ul class="stores">
+                  <li><a class="store" href="https://www.storytel.com/se/books/kungablod-15766032" target="_blank" rel="noopener" data-format="ebook"><img class="store-logo store-logo-storytel" src="images/stores/storytel.svg" alt="Storytel" width="94" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-reader"></use></svg><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  <li><a class="store" href="https://nextory.com/se/book/kungablod-7635320" target="_blank" rel="noopener" data-format="ebook"><img class="store-logo store-logo-nextory" src="images/stores/nextory.svg" alt="Nextory" width="78" height="20" loading="lazy" decoding="async"><span class="store-format"><svg class="store-icon" aria-hidden="true" focusable="false"><use href="#i-reader"></use></svg><span lang="sv">E-bok</span><span lang="en" data-nosnippet>E-book</span></span><span class="store-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                </div>
+              </li>
+        </ol>
+        <p class="store-note" data-reveal><span lang="sv">Pris och leverans visas hos respektive butik. Böckerna är på svenska.</span><span lang="en" data-nosnippet>Prices and delivery are shown by each store. The books are in Swedish.</span></p>
       </div>
     </div>
   </section>
