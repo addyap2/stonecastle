@@ -114,7 +114,7 @@ await visit(webkit, 'webkit');
       let el = a, op = 1; while (el) { op *= parseFloat(getComputedStyle(el).opacity); el = el.parentElement; }
       const header = document.querySelector('.site-header').getBoundingClientRect();
       return { text: (a.innerText || a.getAttribute('aria-label') || a.tagName).trim().replace(/\s+/g, ' ').slice(0, 32), outline: [a, ...a.querySelectorAll('*')].some(el => getComputedStyle(el).outlineStyle !== 'none'),  // the shelf draws its ring on the cover
-        onScreen: r.bottom > 0 && r.top < innerHeight, effectiveOpacity: +op.toFixed(2), underHeader: r.top < header.bottom && header.bottom > 0 && !a.closest('.site-header') };
+        onScreen: r.bottom > 0 && r.top < innerHeight, effectiveOpacity: +op.toFixed(2), underHeader: r.top < header.bottom && header.bottom > 0 && !a.closest('.site-header') && !a.classList.contains('skip') };   // the skip link sits on top of the header on purpose
     });
     if (!s) break; steps.push(s);
   }
@@ -144,7 +144,10 @@ console.log(JSON.stringify(out, null, 1));
   for (const [name, type] of [['chromium', chromium], ['webkit', webkit]]) {
     const b = await type.launch(); const p = await b.newPage();
     const violations = [];
-    await p.route('**/*', async route => { const r = await route.fetch(); await route.fulfill({ response: r, headers: { ...r.headers(), 'content-security-policy': csp } }); });
+    await p.route('**/*', async route => {
+      let r; try { r = await route.fetch(); } catch (e) { r = await route.fetch(); }   // python's test server sometimes drops a connection: retry once
+      await route.fulfill({ response: r, headers: { ...r.headers(), 'content-security-policy': csp } });
+    });
     p.on('console', m => { if (/Content.Security.Policy|Refused/i.test(m.text())) violations.push(m.text().slice(0, 160)); });
     await p.goto(URL); await p.waitForTimeout(1500);
     const ok = await p.evaluate(() => ({ motionStarted: !!window.motionStarted, lang: document.documentElement.lang, intro: document.documentElement.className }));
@@ -158,10 +161,12 @@ console.log(JSON.stringify(out, null, 1));
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.goto(URL); await p.waitForTimeout(800);
   await p.evaluate(() => { window.__ev = []; document.addEventListener('site:track', e => window.__ev.push(e.detail)); document.addEventListener('click', e => e.preventDefault(), true); });
-  for (const sel of ['#hero-actions .btn-gold', 'a[href$=".ics"]', '.book[data-book="stridslarm"] .buy a', '.finale-email', '[data-share]']) {
-    await p.evaluate(s => { const el = [...document.querySelectorAll(s)][0]; el.click(); }, sel);
+  const missing = [];
+  for (const sel of ['#hero-actions .btn-gold', 'a[href$=".ics"]', '.book[data-book="stridslarm"] .book-buy a', '.finale-email', '[data-share]']) {
+    const found = await p.evaluate(s => { const all = [...document.querySelectorAll(s)]; const el = all.find(e => e.offsetParent) || all[0]; if (el) el.click(); return !!el; }, sel);
+    if (!found) missing.push(sel);   // a renamed element shows in the report instead of stopping the run; the visible copy wins over a hidden one
   }
-  out.analytics = await p.evaluate(() => window.__ev);
+  out.analytics = { events: await p.evaluate(() => window.__ev), missing };
   await b.close();
 }
 
